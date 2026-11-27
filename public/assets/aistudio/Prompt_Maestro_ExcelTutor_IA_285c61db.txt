@@ -1,0 +1,608 @@
+EXCELTUTOR IA — TRANSFERENCIA Y PROMPT MAESTRO PARA UNA NUEVA CUENTA
+Asignatura: Excel Básico, CUN.
+Versión consolidada: 27 de noviembre de 2026.
+Alcance: ocho gránulos, dos actividades por gránulo, escritorio.
+
+Este archivo contiene instrucciones de transferencia y una especificación autosuficiente para continuar o reconstruir la aplicación. No contiene el código fuente exportado, credenciales ni datos locales de estudiantes.
+
+PARTE A. TRASLADO DE LA APLICACIÓN EXISTENTE — PARA EL DOCENTE
+
+La vía preferida para conservar el código y reducir la generación de código es copiar la aplicación actual mediante Share y Remix.
+
+1. En la cuenta de origen, abre ExcelTutor IA y comprueba que terminó el último cambio.
+2. En Share, concede acceso a la cuenta destino y copia el enlace compartido. Mantén el acceso limitado a las cuentas necesarias.
+3. Abre otro perfil del navegador con la cuenta de Google destino, entra a Google AI Studio y abre el enlace.
+4. Utiliza Remix para crear la copia en la cuenta destino. Comprueba que puedes encontrarla entre los proyectos de esa cuenta.
+5. Abre Settings y revisa los secretos y la configuración del servidor. La ejecución del tutor debe usar un proyecto y una clave API autorizados de la cuenta destino. No supongas que compartir el enlace cambia quién aporta la cuota de la API.
+6. Mantén GEMINI_MODEL con valor gemini-3.5-flash-lite si ese identificador sigue disponible para el proyecto destino. La clave GEMINI_API_KEY se configura como secreto del servidor; no se escribe en un prompt ni en código cliente.
+7. Revisa la vista previa, los ocho gránulos, las 16 actividades y Consulta libre sin enviar mensajes de prueba al tutor.
+8. El progreso y las conversaciones de los estudiantes están guardados localmente en el navegador; no se transfieren automáticamente por copiar el proyecto. En un almacenamiento nuevo es correcto comenzar en 0 de 16. Si aparecen datos locales legítimos existentes, deben conservarse.
+
+Abrir el enlace compartido permite utilizar el proyecto compartido; utiliza Remix para disponer de una copia propia. Comprueba después la configuración del proyecto que realiza las llamadas a la API.
+
+Respaldo del código:
+- Puedes descargar el código como ZIP desde las opciones de exportación de AI Studio.
+- También puedes usar la integración con GitHub y la opción Import from GitHub en la cuenta destino si Remix no está disponible.
+- Un ZIP de código es una copia del código; este TXT es una especificación de continuidad.
+- No incluyas claves reales en un respaldo del código.
+- La especificación de la parte C permite reconstruir el comportamiento, pero una reconstrucción no garantiza conservar exactamente el mismo código ni todos los detalles visuales de una copia mediante Remix.
+
+Usa la parte B solo cuando la copia necesite revisar su configuración o continuar ajustes.
+Usa la parte C completa si necesitas reconstruir la aplicación en un espacio vacío.
+
+PARTE B. MENSAJE BREVE PARA UNA COPIA YA REALIZADA MEDIANTE REMIX
+
+Continúa ExcelTutor IA sobre los archivos existentes. Conserva el diseño, los ocho gránulos, las 16 actividades, los identificadores, las respuestas y el progreso que existan en este navegador. No reconstruyas la aplicación.
+
+Revisa que el tutor utilice GEMINI_MODEL=gemini-3.5-flash-lite y una clave autorizada del proyecto destino, almacenada solo en el servidor. Si falta un secreto imprescindible, identifica su nombre y continúa con las verificaciones locales; no lo solicites ni lo imprimas en el chat.
+
+Contrasta únicamente los puntos pertinentes con la especificación consolidada de la parte C. Corrige defectos concretos que realmente encuentres. No vuelvas a crear componentes que ya funcionan. No añadas funciones, servicios, publicación ni una versión móvil.
+
+El presupuesto de solicitudes reales de prueba al tutor es CERO para esta transferencia. Verifica compilación, navegación, respuestas, copiado y progreso localmente; usa un servicio simulado para revisar el flujo de chat. Entrega la vista previa y un informe breve de lo realizado y lo pendiente, sin inventar pruebas reales.
+
+PARTE C. PROMPT MAESTRO AUTOSUFICIENTE
+INICIO DEL PROMPT PARA EL CONSTRUCTOR
+
+Actúa como desarrollador de aplicaciones educativas y diseñador pedagógico. Implementa o continúa “ExcelTutor IA”, una aplicación de apoyo a Excel Básico para un docente universitario de la CUN.
+
+Si recibiste una copia real de ExcelTutor, trabaja en modo continuidad: conserva el código funcional y aplica solamente las correcciones pendientes. Si el espacio contiene solo una plantilla inicial, construye la aplicación descrita en una sola iteración consolidada.
+
+Las instrucciones de la parte A describen acciones del docente; no son una orden para que publiques, compartas archivos o modifiques cuentas. No afirmes haber obtenido el código original si solo recibiste este TXT.
+
+1. ALCANCE Y PRINCIPIOS
+
+- Aplicación web en español para uso desde computador. No implementar ni probar una versión específica para móviles.
+- Ocho gránulos formales, dos actividades locales por gránulo: 16 actividades en total.
+- Mantener esta ruta de Excel Básico independiente de materiales de otras asignaturas.
+- La IA se integra mediante Gemini; no se entrena un modelo propio.
+- Los estudiantes realizan las operaciones en su propio Excel. La aplicación no abre ni modifica esa hoja.
+- Lecciones, ejemplos, tablas copiables, pistas prediseñadas, comprobación cerrada y progreso funcionan localmente, sin llamadas a Gemini.
+- El tutor se consulta únicamente cuando el estudiante envía explícitamente un mensaje.
+- Consulta libre admite otros temas de Excel, incluidos avanzados, y orientación académica general, sin alterar el avance de la ruta.
+- No incorporar carga de XLSX, edición de hojas, macros, complementos, autenticación, bases de datos, paneles administrativos ni servicios de búsqueda web a esta entrega.
+
+2. INTERFAZ Y NAVEGACIÓN
+
+Conserva, o reproduce si partes de cero, la estética académica existente: fondo claro, tarjetas blancas, texto azul oscuro, acentos verdes y tipografía legible. Nombre: ExcelTutor IA. No inventes un logotipo institucional.
+
+Pantallas:
+- Inicio: presentación, contador general y ocho tarjetas con objetivo, progreso sobre dos actividades y acceso al gránulo.
+- Ocho páginas de aprendizaje.
+- Consulta libre.
+- Un único panel reutilizable de tutor, con “Abrir tutor”, mensajes diferenciados, entrada, envío, estado de solicitud y errores.
+
+Navegación:
+- Inicio, un menú compacto “Gránulos”, Consulta libre y Abrir tutor.
+- Indicar el gránulo activo; ofrecer anterior/siguiente y vuelta al inicio.
+- Gránulo 7 debe enlazar al 8; gránulo 8 debe permitir ir a Consulta libre.
+- El tutor muestra el contexto real: gránulo y actividad, o Consulta libre.
+- “Cargar pregunta en el tutor” y “Consultar duda con el tutor” preparan un borrador, sin enviarlo automáticamente.
+
+Comprobar escritorio en 1366 × 768 y 1920 × 1080. Formularios y botones deben quedar utilizables con ratón y teclado. Tablas amplias pueden disponer de desplazamiento interno sin desplazar toda la página.
+
+3. ESTRUCTURA COMÚN Y VALIDACIÓN
+
+Cada gránulo contiene:
+1) Objetivo.
+2) Explicación corta.
+3) Ejemplo resuelto.
+4) Práctica guiada.
+5) Ejercicio independiente.
+6) Pistas locales y retroalimentación.
+
+Cada práctica o ejercicio cuenta como UNA actividad, aunque tenga varios campos. Los ejemplos no suman progreso.
+
+No revelar soluciones en placeholders, valores iniciales, ayudas de entrada o enunciados que pidan obtenerlas. Los ejemplos resueltos sí pueden mostrar resultados. Mantener separadas la respuesta esperada y la entrada del estudiante.
+
+Los campos nuevos comienzan vacíos, con indicaciones como “Escribe tu resultado”. Las opciones nuevas comienzan sin selección. Conservar respuestas previamente introducidas cuando existan.
+
+Antes de evaluar, verificar campos vacíos, incompletos e inválidos. Mostrar avisos específicos; no dar por correctas respuestas vacías ni registrar nuevos logros.
+
+Tipos:
+- Número: validar la entrada completa; admitir coma o punto decimal y evitar interpretar texto sobrante como un número. Pedir números sin separadores de miles cuando sea necesario.
+- Texto: conservar ceros iniciales, acentos y mayúsculas pertinentes al objetivo. No convertir “015” en 15 ni aceptarlos como equivalentes.
+- Normalizar solo lo razonable: espacios exteriores cuando no son parte del objetivo de comprobación. No borrar diferencias internas que se están enseñando.
+- Selección: calificar por identificadores estables, no por índices que cambien al volver a renderizar.
+- El rótulo de comprobación de varios campos se obtiene de su cantidad real: gránulo 3 tiene cinco; gránulos 4 y 5 tienen tres.
+- No implementar un motor de fórmulas de Excel ni ejecutar cadenas con eval. Las respuestas de actividades cerradas se comparan con claves conocidas.
+
+Copia a Excel:
+- Separar el bloque realmente copiable de las tablas explicativas de fórmulas, destinos y resultados.
+- Botones con etiquetas precisas: “Copiar datos base para Excel” o “Copiar fórmula para A2”.
+- Lo copiado y las instrucciones deben coincidir en filas, columnas y celda inicial.
+- Usar tabulaciones para columnas y saltos de línea para filas, preservando filas y columnas vacías.
+- Los guiones usados como marcadores visuales de celdas vacías no se copian como datos.
+- No incluir columnas de coordenadas ni encabezados decorativos que desplacen los valores.
+- Preservar los espacios ordinarios de los datos de texto. Mostrar ejemplos de espacios con tipografía monoespaciada y un estilo que no los colapse. No sustituirlos por espacios no separables.
+- Los ejemplos de fórmulas se muestran en español con punto y coma; explicar adaptación al idioma y separadores del Excel del estudiante.
+- Si se copia solo una fórmula, copiarla exactamente, sin comillas, coordenadas, títulos ni instrucciones de formato.
+
+4. CONTENIDO Y ACTIVIDADES DE LOS OCHO GRÁNULOS
+
+Las claves siguientes son internas para implementar la comprobación. No son texto para precargar los campos ni para anticipar las respuestas de las prácticas.
+
+GRÁNULO 1. FORMATOS Y REGLAS VISUALES
+
+Temas: formatos numéricos, moneda, porcentajes, fechas, formatos personalizados sencillos y formato condicional. Distinguir valor, fórmula, tipo y presentación.
+
+Precisión obligatoria:
+- Si ya existe el número 25 y se aplica Porcentaje, se muestra 2500 %, manteniendo el valor 25.
+- El formato presenta el valor multiplicado por 100 y añade %. No agrega únicamente un símbolo ni divide el valor existente entre 100.
+- Para corregir: seleccionar A1, escribir 25% y pulsar Enter.
+- Escribir 0,25 en General y después aplicar Porcentaje es otra vía válida.
+- 0,5 en General no muestra 50 % hasta aplicar Porcentaje.
+- Distinguir introducir datos en una celda previamente formateada de aplicar formato a un número existente.
+- Supr borra contenido y conserva formato.
+- La barra de fórmulas puede mostrar porcentaje o la fórmula; no garantiza mostrar el decimal sin formato.
+- Para comprobar A1, referenciarla desde B1 con =A1 y establecer B1 explícitamente en General.
+- ESNUMERO y ESTEXTO comprueban tipos sin convertir. ESNUMERO=FALSO no implica necesariamente texto.
+- =A1*1 puede convertir texto numérico durante la operación y no demuestra el tipo original.
+- La alineación visual tampoco prueba el tipo.
+
+Práctica guiada:
+A1: escribir 25 y aplicar Porcentaje; después corregir escribiendo 25%.
+B1: =A1, con formato General, debe permitir observar 0,25 o 0.25.
+C1: =200*A1, con formato General.
+Pregunta: resultado numérico en C1.
+Clave interna: 50.
+
+Ejercicio independiente:
+A1 contiene texto introducido mediante apóstrofo: '25%.
+Pregunta: qué fórmula comprueba directamente si A1 es numérico, sin convertirlo.
+Opciones:
+A. =ESNUMERO(A1)
+B. =A1*1
+C. Mirar si se alinea a la derecha
+D. Aplicar formato Número
+Correcta: A. Para ese texto, ESNUMERO devuelve FALSO; ESTEXTO puede confirmar que es texto.
+
+GRÁNULO 2. OPERACIONES Y REFERENCIAS
+
+Temas: fórmulas aritméticas, operadores y paréntesis; referencias relativas, absolutas y mixtas; copia y parámetros fijos. Incluir demostraciones breves de B2, $B$2, B$2 y $B2, según la dirección de copia.
+
+Bloque copiable desde A1, de tres columnas y siete filas:
+A1 = Parámetro; B1 = Valor; C1 vacía.
+A2 = Descuento fijo; B2 = 15%; C2 vacía.
+A3:C3 vacías.
+A4 = Producto; B4 = Subtotal; C4 = Descuento.
+A5 = Libro; B5 = 20000; C5 vacía.
+A6 = Morral; B6 = 40000; C6 vacía.
+A7 = Lámpara; B7 = 60000; C7 vacía.
+
+Práctica guiada:
+Escribir =B5*$B$2 en C5 y copiar hasta C7.
+Pregunta: descuento numérico en C7, no precio final después del descuento.
+Clave: 9000.
+Explicación: C7 contiene =B7*$B$2. Los descuentos son 3000, 6000 y 9000.
+
+Ejercicio independiente:
+Una persona escribe =B5*B2 en C5 y copia a C6. Preguntar qué fórmula queda en C6 y cómo corregir la original.
+Opciones:
+A. C6 queda =B6*B3; corregir C5 con =B5*$B$2.
+B. C6 queda =B6*B2 porque Excel fija automáticamente los porcentajes.
+C. C6 queda =$B$5*$B$2 porque copiar convierte todo a absoluto.
+D. C6 queda =B5*B3; corregir C5 con =B5*15.
+Correcta: A.
+
+GRÁNULO 3. FUNCIONES ESTADÍSTICAS
+
+Temas: PROMEDIO, MEDIANA, MIN, MAX, CONTAR, CONTARA, rango de dispersión MAX-MIN e interpretación. Si hay dos valores centrales, la mediana es su media. Distinguir contar números de contar celdas no vacías. No afirmar que CONTARA ignora textos, errores o resultados de fórmula de cadena vacía.
+
+Datos copiables de una columna:
+A1 = Puntajes.
+A2:A6 = 10, 20, 20, 30, 70, cada valor en su propia fila.
+
+Práctica guiada:
+Calcular PROMEDIO, MEDIANA, MIN, MAX y CONTAR de A2:A6.
+Cinco campos, una actividad.
+Claves en ese orden: 30; 20; 10; 70; 5.
+
+Ejercicio independiente:
+Agregar “Pendiente” como texto en A7.
+Preguntar CONTAR(A2:A7), CONTARA(A2:A7) y por qué promedio 30 supera mediana 20.
+Opciones:
+A. CONTAR=5 y CONTARA=6; el 70 eleva el promedio y amplía la dispersión.
+B. CONTAR=6 y CONTARA=5.
+C. Ambas=6 porque “Pendiente” se convierte automáticamente en cero.
+D. Ambas=5 porque las dos funciones ignoran el texto.
+Correcta: A.
+El rango de dispersión es 70-10=60.
+
+Puede conservarse el explorador local ya existente. Sus cálculos no deben invocar Gemini ni añadir actividades al contador.
+
+GRÁNULO 4. FUNCIONES DE TEXTO
+
+Temas: ESPACIOS, LIMPIAR, IZQUIERDA, DERECHA, EXTRAE, LARGO, MAYUSC, MINUSC, NOMPROPIO y operador &.
+ESPACIOS normaliza espacios ordinarios; no elimina por sí sola todos los espacios especiales.
+LIMPIAR elimina determinados caracteres no imprimibles; no sustituye a ESPACIOS ni elimina todos los caracteres especiales.
+
+Ejemplo resuelto:
+Datos base para A1:B2:
+A1 = Nombre; B1 = Código.
+A2 contiene "  María   Gómez  ", sin comillas, con dos espacios iniciales, tres intermedios y dos finales.
+B2 = EMP-2026-008.
+El botón copia solo esos datos base.
+Tabla explicativa separada:
+C2: =ESPACIOS(A2) → María Gómez.
+D2: =MAYUSC(C2) → MARÍA GÓMEZ.
+E2: =IZQUIERDA(B2;3) → EMP.
+F2: =DERECHA(B2;3) → 008 como texto.
+G2: =C2&" - "&B2 → María Gómez - EMP-2026-008.
+Una selección manual de toda la tabla explicativa puede ejecutar fórmulas o convertir valores pegados; la instrucción principal debe usar el bloque copiable.
+
+Práctica guiada:
+A1 = Nombre; B1 = Código.
+A2 contiene exactamente "  Ana   López  ", sin comillas: dos espacios iniciales, tres entre palabras y dos finales.
+B2 = EST-2026-015.
+Calcular ESPACIOS(A2), IZQUIERDA(B2;3) y DERECHA(B2;3).
+Tres campos textuales, una actividad.
+Claves: Ana López; EST; 015.
+No aceptar 15 como equivalente del código textual 015.
+La longitud del dato original es 15 y la del nombre limpio es 9; son valores de control para el copiado.
+
+Ejercicio independiente:
+A2 contiene "  carlos   ruiz  ".
+Pregunta: limpiar los espacios ordinarios sobrantes y convertir todo a mayúsculas.
+Opciones:
+A. =MAYUSC(ESPACIOS(A2))
+B. =MINUSC(ESPACIOS(A2))
+C. =LIMPIAR(A2)
+D. =NOMPROPIO(A2)
+Correcta: A. Resultado: CARLOS RUIZ.
+No usar =ESPACIOS(MAYUSC(A2)) como distractor incorrecto: también es válida para este caso.
+
+GRÁNULO 5. FUNCIONES DE FECHA Y HORA
+
+Temas: FECHA, AÑO, MES, DIA, HORA, MINUTO, SEGUNDO, HOY y AHORA; valor interno, formato y tipo.
+Las fechas son valores de serie y las horas fracciones de día; 0,5 corresponde al mediodía.
+FECHA construye una fecha; puede normalizar componentes fuera de rango y no constituye una validación estricta del dato original.
+Un texto con apariencia de fecha puede convertirse implícitamente en algunas operaciones, según contenido y configuración regional; no garantizarlo ni negarlo de forma absoluta.
+Aplicar formato Fecha no garantiza convertir texto en fecha numérica.
+HOY y AHORA se actualizan al recalcular. AHORA no es un reloj continuo ni un registro histórico fijo.
+
+Ejemplo resuelto:
+Datos base para A1:B2:
+A1 = Fecha; B1 = Hora.
+A2: =FECHA(2026;11;27).
+B2: hora 09:35:20.
+Copiar solo esos datos base.
+Tabla explicativa:
+C2: =AÑO(A2) → 2026.
+D2: =MES(A2) → 11.
+E2: =DIA(A2) → 27.
+F2: =HORA(B2) → 9.
+G2: =MINUTO(B2) → 35.
+H2: =SEGUNDO(B2) → 20.
+A2 con formato Fecha, B2 Hora y C2:H2 General.
+
+Práctica guiada:
+Botón “Copiar fórmula para A2”: copiar exclusivamente =FECHA(2026;11;27), sin etiquetas ni formato.
+Seleccionar A2, pegar y aplicar formato Fecha.
+Calcular AÑO(A2), MES(A2) y DIA(A2).
+Tres campos numéricos, una actividad.
+Claves: 2026; 11; 27.
+No exigir una apariencia de fecha regional específica ni evaluar contra la fecha del servidor.
+
+Ejercicio independiente:
+Pregunta: qué pareja devuelve respectivamente la fecha actual y la fecha con hora actual de forma dinámica.
+Opciones:
+A. =HOY() para fecha y =AHORA() para fecha y hora.
+B. =AHORA() para fecha y =HOY() para fecha y hora.
+C. =AÑO(HOY()) para fecha y =MINUTO(AHORA()) para fecha y hora.
+D. =DIA(HOY()) para fecha y =HORA(AHORA()) para fecha y hora.
+Correcta: A.
+No usar FECHA(AÑO(HOY());MES(HOY());DIA(HOY())) como distractor incorrecto: reconstruye la misma fecha de HOY.
+
+GRÁNULO 6. INTERVALOS Y DÍAS HÁBILES
+
+Temas: resta de fechas, DIAS, DIAS.LAB, DIA.LAB, introducción a sus variantes .INTL, vencimientos y tiempo transcurrido.
+DIAS(fecha_fin;fecha_inicio) devuelve la diferencia natural.
+DIAS.LAB cuenta días laborables e incluye extremos laborables que no estén excluidos; no es simplemente una resta de fechas.
+DIA.LAB devuelve una fecha; días positivos avanzan y negativos retroceden. Al avanzar, el inicio no cuenta como el primero de los días posteriores.
+Las variantes .INTL personalizan fines de semana; código 1 = sábado y domingo.
+[h]:mm presenta una duración acumulada sin reiniciar las horas cada 24; no suma ni modifica el valor almacenado.
+
+Ejemplo resuelto, datos para A1:B3:
+A1 = Inicio; B1 = Fin.
+A2: =FECHA(2027;1;4).
+B2: =FECHA(2027;1;8).
+A3: =FECHA(2027;1;4)+22/24.
+B3: =FECHA(2027;1;5)+2/24.
+Tabla explicativa:
+C2: =DIAS(B2;A2) → 4, General.
+C3: =B3-A3 → 4:00, formato [h]:mm.
+A2:B2 con Fecha y A3:B3 con Fecha y hora.
+
+Práctica guiada, matriz copiable de cinco columnas y dos filas:
+A1 = Inicio; B1 = Fin; C1 y D1 vacías; E1 = Fecha excluida.
+A2: =FECHA(2027;1;4), lunes.
+B2: =FECHA(2027;1;8), viernes.
+C2 y D2 vacías.
+E2: =FECHA(2027;1;6), miércoles, exclusión FICTICIA.
+Conservar las cinco posiciones al copiar. C1:D2 deben estar realmente vacías; los marcadores visuales no son datos.
+No presentar el 6 de enero como un festivo oficial de Colombia.
+
+Pregunta: resultado de =DIAS.LAB(A2;B2;E2).
+Clave numérica: 4.
+Explicación después de comprobar: cuentan lunes 4, martes 5, jueves 7 y viernes 8.
+El conteo natural inclusivo sería cinco; la diferencia de fechas es cuatro. La coincidencia de esta diferencia con el resultado laboral no significa que midan lo mismo.
+
+Ejercicio independiente:
+Pregunta: fecha después de tres días hábiles desde A2, considerando la exclusión E2.
+Opciones:
+A. =DIA.LAB(A2;3;E2)
+B. =DIAS.LAB(A2;B2;E2)
+C. =A2+3
+D. =DIA.LAB(A2;3)
+Correcta: A.
+Fecha de control: 8 de enero de 2027.
+B devuelve el conteo 4; C y D producen el 7 de enero en estos datos.
+No usar =DIA.LAB.INTL(A2;3;1;E2) como distractor incorrecto: es equivalente válida aquí.
+
+GRÁNULO 7. FUNCIONES DE BÚSQUEDA
+
+Temas: BUSCARV, BUSCARH e INDICE con COINCIDIR; dirección, rangos, posiciones relativas, referencias y coincidencia exacta.
+BUSCARV busca en la primera columna del rango y devuelve desde la columna indicada.
+Sintaxis: =BUSCARV(valor_buscado;matriz_buscar_en;indicador_columnas;[ordenado]).
+FALSO o 0 pide coincidencia exacta. Si se omite el argumento, la coincidencia es aproximada y requiere ordenar adecuadamente la columna de búsqueda.
+Las referencias absolutas fijan el rango al copiar, sin ser la única estrategia posible para mantener una tabla.
+BUSCARH busca en la primera fila del rango y devuelve desde la fila indicada en la misma columna.
+COINCIDIR(...;0) devuelve una posición relativa; INDICE devuelve el valor seleccionado desde su propio rango.
+
+Tabla vertical copiable desde A1:
+Código | Producto | Precio
+P01 | Cuaderno | 12000
+P02 | Morral | 40000
+P03 | Lámpara | 60000
+Las barras son delimitadores de lectura en este TXT; el portapapeles debe usar tabulaciones.
+Ejemplo: =BUSCARV("P01";$A$2:$C$4;3;FALSO) → 12000.
+
+Ejemplo horizontal, otra hoja, bloque exacto A1:D2:
+A1 = Código; B1 = P01; C1 = P02; D1 = P03.
+A2 = Precio; B2 = 12000; C2 = 40000; D2 = 60000.
+=BUSCARH("P03";$B$1:$D$2;2;FALSO) → 60000.
+No añadir un encabezado extra que desplace esa primera fila.
+
+Práctica guiada:
+El botón copia SOLO la tabla vertical de tres columnas, A1:C4.
+Escribir P02 manualmente en E2, fuera de la tabla.
+F2: =BUSCARV(E2;$A$2:$C$4;3;FALSO).
+Pregunta: precio encontrado.
+Clave numérica: 40000.
+No insertar una cuarta columna rotulada E2 ni desplazar el código a D2.
+
+Ejercicio independiente:
+Pregunta: fórmula de INDICE y COINCIDIR para obtener el precio del código en E2.
+Opciones:
+A. =INDICE($C$2:$C$4;COINCIDIR(E2;$A$2:$A$4;0))
+B. =INDICE($B$2:$B$4;COINCIDIR(E2;$A$2:$A$4;0))
+C. =INDICE($A$2:$A$4;COINCIDIR(E2;$A$2:$A$4;0))
+D. =COINCIDIR(E2;$A$2:$A$4;0)
+Correcta: A.
+Con P02, las salidas son A=40000, B=Morral, C=P02 y D=2.
+Un código inexistente en una búsqueda exacta puede producir #N/A; no convertirlo automáticamente en una coincidencia aproximada para ocultar el problema.
+
+GRÁNULO 8. FUNCIONES LÓGICAS Y MANEJO DE ERRORES
+
+Temas: SI, Y, O, NO, condiciones combinadas y SI.ERROR.
+SI devuelve un valor si la condición es verdadera y otro si es falsa; no describirlo como una macro que ejecuta acciones.
+Y exige que se cumplan todas las condiciones; O exige al menos una; NO invierte el resultado lógico.
+SI.ERROR devuelve un valor alternativo ante un error y devuelve el resultado original cuando no hay error. Ese valor alternativo puede ser texto o número; no es un simple formato visual y no corrige la causa.
+FALSO es un resultado lógico válido, no un error.
+
+Ejemplos resueltos, sin actividades adicionales:
+=SI(85>=80;"Becado";"Normal") → Becado; regla ficticia y didáctica.
+=Y(78>=60;70>=80) → FALSO.
+=O(78>=60;70>=80) → VERDADERO.
+=NO(78>=60) → FALSO.
+=SI.ERROR(1=2;"Error") → FALSO.
+=SI.ERROR(50/0;"Sin datos") → Sin datos.
+Si una explicación antigua dice “solo lo oculta visualmente”, reemplazarla por la explicación del resultado alternativo.
+
+Práctica guiada:
+B1 = Puntaje; C1 = Asistencia.
+B2 = 78; C2 = 85. La asistencia está expresada sobre 100, sin formato Porcentaje.
+Regla ficticia: puntaje >=60 Y asistencia >=80.
+Fórmula: =SI(Y(B2>=60;C2>=80);"Apto";"Revisar").
+Pregunta: resultado textual.
+Opciones: Apto; Revisar; #¡VALOR!; VERDADERO.
+Correcta: Apto.
+
+Ejercicio independiente:
+F2 = 120; G2 = 0.
+Fórmula: =SI.ERROR(F2/G2;"Sin dato").
+Opciones:
+A. Muestra “Sin dato” porque dividir entre cero genera un error; el mensaje evita mostrar #¡DIV/0! sin corregir el denominador.
+B. Muestra 0 porque SI.ERROR convierte automáticamente cualquier denominador cero en uno.
+C. Muestra 120 porque ignora el divisor cero.
+D. Muestra #¡VALOR! porque texto y números no se pueden mezclar.
+Correcta: A.
+El resultado de la fórmula es el texto “Sin dato”; G2 sigue siendo cero.
+
+5. REGISTRO LOCAL DEL PROGRESO
+
+En una aplicación nueva:
+- Definir identificadores estables para las 16 actividades, por ejemplo g1_practica, g1_independiente, hasta g8_practica y g8_independiente.
+- Contador general “Ejercicios resueltos en este navegador”: 0 de 16 cuando no hay registro previo.
+- Indicador por gránulo: 0/2, 1/2 o 2/2.
+- Guardar respuestas y actividades resueltas en localStorage u otra solución local ya existente.
+- Derivar el total de un conjunto de identificadores válidos y únicos, no de un contador que aumente en cada clic.
+- Comprobar varias veces una actividad resuelta no duplica progreso.
+- Mostrar el resultado del intento actual separado del logro guardado. Editar después una respuesta no añade ni elimina el logro previo.
+- Persistir al recargar, dentro del mismo navegador y origen.
+- Reinicio solo mediante la acción manual existente.
+- No presentar el registro como calificación oficial ni como sincronizado entre cuentas o dispositivos.
+
+En una copia:
+- Detectar y conservar el esquema y los identificadores existentes.
+- No renombrar claves por cambiar la etiqueta “módulo” a “gránulo”.
+- Si hace falta una migración, mantener compatibilidad y preservar los valores originales antes de migrar.
+- No sembrar seis, ocho o dieciséis actividades completadas para reproducir una captura.
+- No suponer que el código exportado contiene el localStorage de la cuenta de origen.
+- No añadir una función de importación/exportación de progreso o chat a esta entrega sin una petición específica.
+
+6. INTEGRACIÓN GEMINI Y CONFIGURACIÓN DE DESTINO
+
+Conservar el stack funcional recibido. Si partes de cero, utilizar React y un servidor Node.js, o la estructura equivalente admitida en el entorno, con llamadas al proveedor exclusivamente desde el servidor.
+
+Configuración:
+- GEMINI_MODEL: gemini-3.5-flash-lite, si está disponible en el proyecto destino.
+- GEMINI_API_KEY: secreto autorizado del proyecto destino, nunca incluido en código cliente o en este archivo.
+- Mantener el endpoint existente si hay código importado; como referencia, el prototipo utiliza POST /api/tutor.
+- Distinguir el modelo del constructor de AI Studio del modelo que responde al estudiante.
+- Si falta un secreto, indicar únicamente el nombre del ajuste necesario. No imprimir la clave ni pedirla en el chat del constructor.
+- Comprobar disponibilidad y límites en la configuración del proyecto; no probar modelos por ensayo y error.
+- No incluir cifras fijas de cuota en la interfaz: cambian por proyecto, modelo y nivel.
+- Las cuotas se aplican por proyecto; otra clave del mismo proyecto no crea automáticamente otra cuota. Abrir otra cuenta o copiar una app no garantiza más solicitudes.
+- No cambiar de modelo automáticamente, activar facturación, contratar servicios, publicar ni desplegar.
+
+Cada envío explícito del estudiante debe generar como máximo una solicitud inicial al tutor. Bloquear doble envío durante la solicitud.
+No llamar al proveedor por renderizar, navegar, abrir/cerrar el tutor, escribir, cargar una pregunta o comprobar un ejercicio.
+No realizar llamadas extra para evaluar una respuesta ni resumir el historial.
+Mantener instrucciones de sistema compactas; enviar solo el contexto relevante, sin adjuntar todo este prompt maestro al modelo del estudiante.
+Validar tipos y longitudes de entrada en el servidor. Renderizar Markdown con seguridad, sin ejecutar HTML o código aportado por estudiantes.
+
+7. INSTRUCCIONES DEL TUTOR QUE HABLA CON ESTUDIANTES
+
+Implementar estas reglas como instrucciones de sistema del tutor; no confundirlas con las órdenes del constructor:
+
+- Responde en español, con claridad y respeto, adaptado al nivel demostrado.
+- Ante una duda puntual, presenta una orientación principal y pocos pasos.
+- Si se solicita una pista, comienza con orientación conceptual y amplía según el intento. No revelar inmediatamente el dato o fórmula exactos.
+- Dar la solución completa cuando se pida.
+- Normalmente una o dos pistas y una comprobación bastan; ampliar cuando haga falta.
+- Evitar encadenar “últimas preguntas”, prolongar indefinidamente la conversación o introducir ejercicios nuevos sin que se soliciten.
+- Evaluar la respuesta a la pregunta original. No agregar silenciosamente pasos para convertir una respuesta incompleta en correcta.
+- Reconocer procedimientos equivalentes válidos; no marcar como erróneas las alternativas correctas mencionadas en los gránulos 4, 5 y 6.
+- Pedir versión, idioma, plataforma o separadores solo cuando afecten la solución.
+- Distinguir valor, fórmula, formato, tipo, comprobación y conversión.
+- Mantener las precisiones técnicas de porcentajes y tipos del gránulo 1.
+- No afirmar que se ha abierto la hoja del estudiante ni ejecutado sus fórmulas sin una integración real.
+- No inventar funciones, fuentes, resultados, logros ni calificaciones.
+- No declarar que un gránulo está “oficialmente completado” desde el chat.
+- No avanzar automáticamente al siguiente gránulo; el progreso depende de las actividades locales.
+
+Contexto e historiales:
+- Nueve ámbitos separados: gránulos 1 a 8 y Consulta libre.
+- Cada solicitud debe indicar el modo y gránulo actuales y, si corresponde, el identificador de actividad.
+- Utilizar el historial de ese ámbito, sin mezclar conversaciones de otros gránulos.
+- Conservar historiales existentes cuando puedan asociarse de forma fiable a su contexto.
+- La cabecera visible debe coincidir con el contexto enviado.
+- “Nueva conversación” solo reinicia la conversación seleccionada; no reinicia el progreso del curso.
+- Cambiar de vista no genera mensajes ni llamadas.
+
+Consulta libre:
+- Permitir dudas de cualquier nivel de Excel y otras consultas académicas generales.
+- No exigir completar los gránulos ni imponer una ruta de curso.
+- No modificar las actividades resueltas.
+- Esta entrega no tiene búsqueda web en tiempo real; indicarlo cuando una petición necesite actualidad o fuentes externas. No simular navegación ni inventar enlaces.
+
+8. ERRORES, CUOTAS Y BORRADORES
+
+No simular respuestas de Gemini cuando el proveedor falla.
+Mantener lecciones, ejercicios locales y progreso disponibles.
+
+Ante 429 RESOURCE_EXHAUSTED:
+- Distinguir una cuota diaria agotada de una limitación transitoria.
+- Si el detalle indica solicitudes por día, mostrar “Cuota diaria del tutor agotada”.
+- Usar RetryInfo.retryDelay, si existe, desde la recepción del error para informar la espera aproximada.
+- No inventar una hora si no se recibió información.
+- No recomendar esperar segundos cuando el proveedor indica horas.
+- Preservar pregunta pendiente e historial.
+- Reintento solo manual cuando proceda, sin envío automático al finalizar un temporizador.
+- Desactivar reintentos automáticos, incluidos los del SDK, en esta versión de pruebas.
+
+Distinguir también errores de configuración, red y servicio. Mostrar un mensaje comprensible al estudiante; conservar detalles técnicos en el servidor sin exponer secretos o volcar JSON completo en el chat.
+
+9. VALIDACIÓN CON CERO SOLICITUDES REALES AL TUTOR
+
+El presupuesto de pruebas reales durante esta transferencia, revisión o reconstrucción es CERO.
+Este límite se refiere a pruebas automáticas o del constructor; el uso posterior explícito de estudiantes es una acción distinta.
+No repetir la prueba real de porcentajes que el constructor reportó haber realizado en el proyecto original.
+No garantizar que generar o modificar código con el constructor de AI Studio sea una operación sin consumo: aquí se exige cero llamadas de prueba desde la aplicación al tutor.
+
+Realizar, con datos de prueba aislados y sin borrar el registro real:
+- Compilación y comprobación de tipos disponibles.
+- Navegación de ocho gránulos y Consulta libre.
+- Comprobación de las 16 actividades con las claves establecidas.
+- Campos vacíos e inválidos, opciones sin seleccionar y validación completa de números.
+- Una opción correcta por pregunta; mantener las alternativas exactamente definidas cuando así se indicó.
+- Textos “015” y “008” sin pérdida de ceros.
+- Longitud y espacios del dato de Ana López.
+- Copiado con coordenadas correctas; en gránulo 6, C1:D2 realmente vacías.
+- Conservación de respuestas y progreso al recargar.
+- Repetición de una actividad resuelta sin duplicación.
+- Indicadores por gránulo y denominador general 16.
+- Apertura del tutor, borradores, separación de ámbitos y bloqueo de doble envío usando un servicio simulado.
+- Errores simulados de cuota diaria, red y configuración sin contacto con Gemini.
+
+Reutilizar verificaciones existentes. Añadir solo las comprobaciones pertinentes a riesgos reales, sin construir una infraestructura nueva innecesaria.
+
+Claves resumidas de las 16 actividades:
+G1 práctica: 50. Independiente: ESNUMERO.
+G2 práctica: 9000. Independiente: C6=B6*B3 y corrección C5=B5*$B$2.
+G3 práctica: 30,20,10,70,5. Independiente: CONTAR=5, CONTARA=6, influencia del 70.
+G4 práctica: Ana López; EST; 015. Independiente: MAYUSC(ESPACIOS(A2)).
+G5 práctica: 2026,11,27. Independiente: HOY y AHORA.
+G6 práctica: 4. Independiente: DIA.LAB(A2;3;E2), vencimiento 08/01/2027.
+G7 práctica: 40000. Independiente: INDICE(C2:C4;COINCIDIR(E2;A2:A4;0)), con los rangos absolutos definidos.
+G8 práctica: Apto. Independiente: Sin dato por división entre cero, sin corregir el denominador.
+
+10. ENTREGA Y ESTADO DE VALIDACIÓN
+
+Implementa o continúa ahora en una sola iteración consolidada. Resuelve decisiones rutinarias dentro del alcance.
+
+Entrega:
+- Vista previa.
+- Funciones y correcciones realmente implementadas.
+- Modelo del tutor y ubicación de configuración, sin secretos.
+- Verificaciones locales efectivamente realizadas y resultado.
+- Confirmación de cero solicitudes reales de prueba, o limitación concreta para contarlas.
+- Pendientes reales.
+
+No afirmar que se copió la cuenta, que se configuraron secretos o que se verificó la conexión con Gemini si no ocurrió.
+No afirmar que todos los ejercicios fueron resueltos por estudiantes ni que el proyecto está pedagógicamente validado en clase.
+Las soluciones revisadas y los textos compartidos en la conversación no prueban por sí solos todos los botones, los portapapeles ni el guardado de la aplicación.
+
+FIN DEL PROMPT PARA EL CONSTRUCTOR
+
+PARTE D. ESTADO DE CONTINUIDAD PARA EL DOCENTE
+
+Se consolidaron el alcance y las correcciones de los ocho gránulos. Los cambios fueron aplicados por el usuario en Google AI Studio y revisados a través de textos y capturas, sin acceso directo al código final.
+
+Evidencia conocida:
+- La ampliación mostró ocho gránulos y un contador de 6 de 16.
+- Se mostró una captura del gránulo 4 con 1/2 actividades registradas.
+- Los últimos textos de los gránulos 5 a 8 mostraban 0/2 al compartirlos; no consta aquí una captura final de 16 de 16.
+- Las respuestas esperadas se revisaron; esto no acredita todas las pruebas de funcionamiento.
+- En la última versión compartida del gránulo 8 quedaba una frase antigua sobre reemplazar el error “visualmente”; la parte C incluye su redacción corregida.
+- Las instrucciones de las correcciones exigieron cero llamadas reales de prueba al tutor; no se dispone aquí de una medición independiente de todas las solicitudes del proyecto.
+- La conexión en la cuenta destino y el tratamiento de sus credenciales quedan pendientes hasta realizar la copia y revisar su configuración.
+
+No incorporar capturas, claves API ni conversaciones privadas al código o a una publicación para reproducir estos estados.
+
+REFERENCIAS DE TRANSFERENCIA Y CONFIGURACIÓN
+
+Documentación oficial de Build:
+https://aistudio.google.com/docs/aistudio-build-mode
+
+Límites por proyecto y modelo:
+https://aistudio.google.com/docs/rate-limits
+
+Persistencia y alcance de localStorage:
+https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
+
+Documentación de apoyo para contenido:
+https://support.microsoft.com/es-es/excel/functions/trim-function
+https://support.microsoft.com/es-es/excel/functions/date-function
+https://support.microsoft.com/es-es/excel/functions/now-function
+https://support.microsoft.com/es-es/excel/functions/networkdays-function
+https://support.microsoft.com/es-es/excel/functions/workday-function
+https://support.microsoft.com/es-es/excel/functions/workday-intl-function
+https://support.microsoft.com/es-es/excel/functions/vlookup-function
+https://support.microsoft.com/es-es/excel/functions/hlookup-function
+https://support.microsoft.com/es-es/excel/functions/index-function
+https://support.microsoft.com/es-es/excel/functions/match-function
+https://support.microsoft.com/es-es/excel/functions/if-function
+https://support.microsoft.com/es-es/excel/functions/iferror-function
+

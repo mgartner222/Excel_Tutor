@@ -1,0 +1,6 @@
+{
+  "name": "ExcelTutor IA",
+  "description": "Tutor interactivo de Excel Básico para estudiantes de la CUN con 8 gránulos, 16 actividades y tutor IA de Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
